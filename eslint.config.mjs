@@ -28,6 +28,10 @@ const eslintConfig = [
                     ],
                     depConstraints: [
                         {
+                            sourceTag: "scope:backend",
+                            onlyDependOnLibsWithTags: ["scope:backend"]
+                        },
+                        {
                             sourceTag: "scope:frontend",
                             onlyDependOnLibsWithTags: ["scope:frontend"]
                         },

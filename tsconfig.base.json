@@ -29,6 +29,18 @@
       ],
       "@nstack/core": [
         "./libs/core/src/index.ts"
+      ],
+      "@nstack/backend-core": [
+        "./libs/backend/core/src/index.ts"
+      ],
+      "@nstack/backend-common": [
+        "./libs/backend/common/src/index.ts"
+      ],
+      "@nstack/backend-features": [
+        "./libs/backend/features/src/index.ts"
+      ],
+      "@nstack/backend-shared": [
+        "./libs/backend/shared/src/index.ts"
       ]
     }
   },
