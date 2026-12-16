@@ -15,6 +15,7 @@ export const applicationModules = createModuleRegistry([
     color: '#7466df',
     navigation: [
       { id: 'overview', label: 'Overview', path: '/crm/overview', icon: 'home', permission: 'crm:read' },
+      { id: 'datagrid', label: 'DataGrid playground', path: '/crm/datagrid', icon: 'grid', permission: 'crm:read' },
       { id: 'pipeline', label: 'Pipeline', path: '/crm/pipeline', icon: 'workflow', permission: 'crm:read' },
       { id: 'contacts', label: 'Contacts', path: '/crm/contacts', icon: 'users', permission: 'crm:read' },
       { id: 'companies', label: 'Companies', path: '/crm/companies', icon: 'briefcase', permission: 'crm:read' },

@@ -1,11 +1,20 @@
 import { Link, useLocation } from 'react-router-dom';
 import type { ApplicationModule } from '@nstack/core';
 import { Button, Icon } from '@nstack/ui';
+import { DataGridPlayground } from './data-grid-playground';
 
 export function ApplicationPage({ module }: { module: ApplicationModule }) {
   const location = useLocation();
   const activeItem = module.navigation.find((item) => location.pathname === item.path) ?? module.navigation[0];
   const pageIcon = activeItem?.icon ?? module.icon;
+
+  if (location.pathname === '/crm/datagrid') {
+    return (
+      <div className="application-page application-page--grid">
+        <DataGridPlayground />
+      </div>
+    );
+  }
 
   return (
     <div className="application-page">
