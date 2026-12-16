@@ -30,8 +30,8 @@ a { color: inherit; text-decoration: none; }
 .breadcrumbs__separator { color: var(--color-text-muted); transform: rotate(180deg); }
 .launcher-trigger, .icon-trigger { position: relative; display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border: 0; border-radius: 9px; color: var(--color-text-secondary); background: transparent; cursor: pointer; }
 .launcher-trigger:hover, .icon-trigger:hover { color: var(--color-text); background: var(--color-surface-subtle); }
-.ui-dropdown > summary .launcher-trigger { color: var(--color-text-secondary); }
-.ui-dropdown[open] > summary .launcher-trigger { color: var(--color-primary); background: var(--color-primary-soft); }
+.ui-dropdown .launcher-trigger { color: var(--color-text-secondary); }
+.ui-dropdown .ui-dropdown__menu .launcher-trigger { color: var(--color-primary); background: var(--color-primary-soft); }
 .launcher-panel { width: 340px; padding: 8px; }
 .launcher-panel__header { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 15px; }
 .launcher-panel__header div { display: grid; gap: 4px; }

@@ -96,8 +96,7 @@
 .ui-tooltip:focus-within .ui-tooltip__content { transform: translate(-50%, 0); opacity: 1; }
 
 .ui-dropdown { position: relative; }
-.ui-dropdown > summary { display: flex; list-style: none; cursor: pointer; }
-.ui-dropdown > summary::-webkit-details-marker { display: none; }
+.ui-dropdown__trigger { display: inline-flex; cursor: pointer; }
 .ui-dropdown__menu { position: absolute; z-index: 40; top: calc(100% + 8px); min-width: 190px; padding: 6px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-raised); box-shadow: var(--shadow-md); }
 .ui-dropdown--start .ui-dropdown__menu { left: 0; }
 .ui-dropdown--end .ui-dropdown__menu { right: 0; }
