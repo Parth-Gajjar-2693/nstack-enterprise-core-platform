@@ -14,8 +14,8 @@ import {
   getCoreRowModel,
   legacyCreateColumnHelper,
   useLegacyTable,
-  type ColumnDef,
-} from '@tanstack/react-table';
+  type LegacyColumnDef as ColumnDef,
+} from '@tanstack/react-table/legacy';
 import { Button, Dropdown, Icon, Input, Modal, Select } from '@nstack/ui';
 import { applyQuery } from './query-engine';
 import { cloneQuery, loadSavedViews, saveSavedViews } from './preferences';
