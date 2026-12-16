@@ -17,6 +17,8 @@ function matchesCondition(row: Record<string, unknown>, condition: FilterConditi
       return value !== target;
     case 'starts_with':
       return value.startsWith(target);
+    case 'ends_with':
+      return value.endsWith(target);
     case 'not_contains':
       return !value.includes(target);
     case 'gt':
@@ -27,6 +29,33 @@ function matchesCondition(row: Record<string, unknown>, condition: FilterConditi
       return Number(raw) < Number(condition.value);
     case 'lte':
       return Number(raw) <= Number(condition.value);
+    case 'before':
+      return Date.parse(String(raw)) < Date.parse(String(condition.value));
+    case 'after':
+      return Date.parse(String(raw)) > Date.parse(String(condition.value));
+    case 'this_week': {
+      const date = new Date(String(raw));
+      const now = new Date();
+      const start = new Date(now);
+      start.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+      start.setHours(0, 0, 0, 0);
+      return date >= start && date <= now;
+    }
+    case 'this_month': {
+      const date = new Date(String(raw));
+      const now = new Date();
+      return date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth();
+    }
+    case 'this_year': {
+      const date = new Date(String(raw));
+      return date.getFullYear() === new Date().getFullYear();
+    }
+    case 'last_days': {
+      const date = new Date(String(raw));
+      const cutoff = new Date();
+      cutoff.setDate(cutoff.getDate() - Number(condition.value || 30));
+      return date >= cutoff;
+    }
     case 'is_empty':
       return raw == null || value === '';
     case 'is_not_empty':

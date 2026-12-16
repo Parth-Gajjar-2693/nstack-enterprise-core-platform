@@ -17,11 +17,11 @@ describe('enterprise query engine', () => {
     const row = { name: 'Atlas', region: 'EMEA', value: 120000 };
     const group = {
       id: 'root',
-      combinator: 'and',
+      combinator: 'and' as const,
       conditions: [{ id: 'region', field: 'region', operator: 'equals' as const, value: 'EMEA' }],
       groups: [{
         id: 'value',
-        combinator: 'or',
+        combinator: 'or' as const,
         conditions: [
           { id: 'high', field: 'value', operator: 'gt' as const, value: 100000 },
           { id: 'name', field: 'name', operator: 'starts_with' as const, value: 'Nova' },

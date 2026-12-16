@@ -234,3 +234,160 @@ a { color: inherit; text-decoration: none; }
   .page-heading > .ui-button { padding: 0 8px; font-size: 11px; }
   .module-welcome { min-height: 248px; padding: 23px 20px; }
 }
+
+/* ── DataGrid widget styles ──────────────────────────────────────────────── */
+
+.grid-progress { display: flex; align-items: center; gap: 7px; width: 100%; }
+.grid-progress__bar { display: block; height: 6px; border-radius: 3px; background: var(--color-primary); flex-shrink: 0; min-width: 2px; transition: width 200ms ease; }
+.grid-progress__label { font-size: 11px; color: var(--color-text-secondary); white-space: nowrap; }
+
+.grid-priority { display: inline-flex; align-items: center; gap: 6px; }
+.grid-priority__dot { display: block; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.grid-avatar { display: inline-grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: linear-gradient(135deg, #c59bf0, #6e5bb6); color: #fff; font-size: 9px; font-weight: 700; }
+
+.grid-tags { display: flex; flex-wrap: nowrap; gap: 4px; overflow: hidden; }
+.grid-tag { display: inline-flex; align-items: center; min-height: 18px; padding: 0 6px; border-radius: 999px; background: var(--color-surface-subtle); border: 1px solid var(--color-border); font-size: 10px; white-space: nowrap; }
+
+.grid-link { color: var(--color-primary); text-decoration: underline; }
+.grid-link:hover { opacity: .8; }
+
+.grid-boolean { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; font-weight: 700; font-size: 12px; }
+.grid-boolean--yes { color: var(--color-success); background: var(--color-success-soft); }
+.grid-boolean--no { color: var(--color-text-muted); background: var(--color-surface-subtle); }
+
+.grid-cell--empty { color: var(--color-text-muted); font-style: italic; font-size: 11px; }
+.grid-cell--number { font-variant-numeric: tabular-nums; }
+.grid-cell--align-right { text-align: right; }
+
+/* ── Filter builder ────────────────────────────────────────────────────── */
+
+.grid-filter-builder { padding: 8px 12px 10px; border-bottom: 1px solid var(--color-border); background: var(--color-surface-subtle); }
+.grid-filter-builder__inner { display: flex; flex-direction: column; gap: 6px; }
+.grid-filter-builder__actions { display: flex; gap: 6px; padding-top: 2px; }
+.grid-filter-group { display: flex; flex-direction: column; gap: 5px; }
+.grid-filter-group--nested { padding: 8px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); }
+.grid-filter-group__header { display: flex; align-items: center; gap: 7px; }
+.grid-filter-combinator { width: 220px; min-height: 32px; }
+.grid-filter-condition { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.grid-filter-condition .ui-select, .grid-filter-condition .ui-input { min-height: 32px; font-size: 12px; }
+.grid-filter-condition .ui-field { min-width: 130px; flex: 1; }
+
+/* ── Saved views ────────────────────────────────────────────────────────── */
+.grid-saved-view { display: flex; align-items: center; gap: 2px; }
+.grid-saved-view .menu-item { flex: 1; }
+.grid-saved-view__action { display: grid; width: 28px; height: 28px; flex: 0 0 28px; place-items: center; border: 0; border-radius: 6px; color: var(--color-text-muted); background: transparent; cursor: pointer; }
+.grid-saved-view__action:hover { color: var(--color-text); background: var(--color-surface-subtle); }
+
+/* ── Import button ──────────────────────────────────────────────────────── */
+.grid-import-button { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); font: inherit; font-size: 12px; font-weight: 600; color: var(--color-text-secondary); background: var(--color-surface); cursor: pointer; gap: 6px; }
+.grid-import-button:hover { background: var(--color-surface-subtle); }
+.grid-import-button input[type="file"] { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
+
+/* ── View select ────────────────────────────────────────────────────────── */
+.enterprise-grid__view-select { min-height: 32px; font-size: 12px; padding: 0 8px; }
+
+/* ── Group sort secondary indicator ────────────────────────────────────── */
+.grid-sort-secondary { font-size: 9px; color: var(--color-text-muted); background: var(--color-surface-subtle); border-radius: 3px; padding: 1px 3px; }
+.grid-group-agg { margin-left: 8px; color: var(--color-text-muted); font-size: 11px; }
+.grid-group-count { color: var(--color-text-muted); font-size: 11px; font-weight: 400; }
+
+/* ── Inline select editor ───────────────────────────────────────────────── */
+.grid-inline-select { appearance: auto; }
+
+/* ── Error / empty with actions ────────────────────────────────────────── */
+.grid-error { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.grid-empty { display: flex; flex-direction: column; gap: 8px; align-items: center; color: var(--color-text-secondary); padding: 48px 20px; }
+.grid-empty svg { opacity: .3; }
+.grid-empty p { margin: 0; font-size: 13px; }
+
+/* ── Kanban ─────────────────────────────────────────────────────────────── */
+.grid-kanban { display: flex; gap: 14px; overflow-x: auto; min-height: 400px; padding: 16px; }
+.grid-kanban__column { display: flex; flex-direction: column; min-width: 240px; max-width: 280px; flex: 0 0 260px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface-subtle); overflow: hidden; }
+.grid-kanban__lane-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; padding: 10px 12px; font-size: 12px; font-weight: 650; border-bottom: 1px solid var(--color-border); background: var(--color-surface); }
+.grid-kanban__count { min-width: 20px; height: 20px; display: grid; place-items: center; border-radius: 10px; background: var(--color-surface-subtle); color: var(--color-text-muted); font-size: 11px; font-weight: 500; }
+.grid-kanban__cards { display: flex; flex-direction: column; gap: 8px; padding: 10px; overflow-y: auto; flex: 1; }
+.grid-kanban__card { padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 9px; background: var(--color-surface); cursor: pointer; transition: border-color 100ms, transform 100ms; }
+.grid-kanban__card:hover { border-color: var(--color-border-strong); transform: translateY(-1px); }
+.grid-kanban__card--selected { border-color: var(--color-primary); background: var(--color-primary-soft); }
+.grid-kanban__card-title { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grid-kanban__card-sub { display: block; font-size: 11px; color: var(--color-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 6px; }
+.grid-kanban__card-meta { display: flex; justify-content: space-between; gap: 4px; font-size: 10px; color: var(--color-text-muted); }
+.grid-kanban__overflow { text-align: center; font-size: 11px; color: var(--color-text-muted); padding: 4px; }
+
+/* ── Form view ──────────────────────────────────────────────────────────── */
+.grid-form-view { max-width: 720px; margin: 0 auto; padding: 20px; }
+.grid-form-view__nav { display: flex; align-items: center; gap: 10px; justify-content: center; padding-bottom: 20px; border-bottom: 1px solid var(--color-border); margin-bottom: 24px; }
+.grid-form-view__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-form-view__field { display: flex; flex-direction: column; gap: 6px; }
+.grid-form-view__label { font-size: 11px; font-weight: 650; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .06em; }
+.grid-form-view__value { min-height: 36px; display: flex; align-items: center; }
+.grid-form-view__edit-trigger { border: 0; background: transparent; padding: 0; cursor: pointer; color: inherit; font: inherit; text-align: left; }
+.grid-form-view__edit-trigger:hover { text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 3px; }
+.grid-form-empty { padding: 48px 20px; text-align: center; color: var(--color-text-secondary); }
+
+/* ── Pivot ──────────────────────────────────────────────────────────────── */
+.grid-pivot { overflow: auto; padding: 16px; }
+.grid-pivot__table { width: auto; min-width: 100%; }
+.grid-pivot__table th { background: var(--color-surface-subtle); font-size: 11px; }
+.grid-pivot__table td { font-size: 12px; }
+
+/* ── Graph ──────────────────────────────────────────────────────────────── */
+.grid-graph { padding: 20px; }
+.grid-graph__title { font-size: 13px; font-weight: 650; margin-bottom: 16px; }
+.grid-graph__bars { display: flex; flex-direction: column; gap: 8px; }
+.grid-graph__bar-row { display: grid; grid-template-columns: 160px 1fr 80px; align-items: center; gap: 10px; }
+.grid-graph__bar-label { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grid-graph__bar-track { height: 20px; border-radius: 4px; background: var(--color-surface-subtle); overflow: hidden; }
+.grid-graph__bar-fill { height: 100%; border-radius: 4px; background: var(--color-primary); transition: width 300ms ease; }
+.grid-graph__bar-value { font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; color: var(--color-text-secondary); }
+
+/* ── Activity ───────────────────────────────────────────────────────────── */
+.grid-activity { display: flex; flex-direction: column; padding: 16px; gap: 0; }
+.grid-activity__item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--color-border); cursor: pointer; }
+.grid-activity__item:hover { background: color-mix(in srgb, var(--color-primary-soft) 40%, transparent); border-radius: 8px; padding-left: 8px; }
+.grid-activity__item--selected { background: var(--color-primary-soft); border-radius: 8px; padding-left: 8px; }
+.grid-activity__dot { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 50%; background: var(--color-primary); margin-top: 5px; }
+.grid-activity__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.grid-activity__body strong { font-size: 12px; font-weight: 600; }
+.grid-activity__time { font-size: 11px; color: var(--color-text-muted); }
+.grid-activity__meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--color-text-secondary); }
+.grid-activity__meta-label { color: var(--color-text-muted); }
+.grid-activity__overflow { padding: 10px; text-align: center; color: var(--color-text-muted); font-size: 11px; }
+
+/* ── Gantt ───────────────────────────────────────────────────────────────── */
+.grid-gantt { padding: 16px; overflow-x: auto; }
+.grid-gantt__timeline { position: relative; height: 24px; border-bottom: 1px solid var(--color-border); margin-bottom: 8px; }
+.grid-gantt__month { position: absolute; top: 4px; font-size: 10px; color: var(--color-text-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.grid-gantt__rows { display: flex; flex-direction: column; gap: 4px; }
+.grid-gantt__row { display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 10px; min-height: 32px; }
+.grid-gantt__row-label { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-secondary); }
+.grid-gantt__track { position: relative; height: 24px; background: var(--color-surface-subtle); border-radius: 4px; overflow: hidden; }
+.grid-gantt__bar { position: absolute; top: 4px; height: 16px; border-radius: 3px; background: var(--color-primary); min-width: 4px; }
+
+/* ── Calendar ────────────────────────────────────────────────────────────── */
+.grid-calendar { padding: 16px; }
+.grid-calendar__nav { display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 12px; }
+.grid-calendar__nav strong { min-width: 180px; text-align: center; font-size: 14px; }
+.grid-calendar__header { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; margin-bottom: 4px; }
+.grid-calendar__header span { font-size: 10px; font-weight: 650; text-align: center; color: var(--color-text-muted); padding: 4px; text-transform: uppercase; }
+.grid-calendar__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); border-radius: 8px; overflow: hidden; }
+.grid-calendar__cell { background: var(--color-surface); min-height: 90px; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+.grid-calendar__cell--empty { background: var(--color-surface-subtle); }
+.grid-calendar__day { font-size: 11px; font-weight: 650; color: var(--color-text-secondary); align-self: flex-start; }
+.grid-calendar__event { font-size: 10px; padding: 2px 5px; background: var(--color-primary-soft); color: var(--color-primary); border-radius: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.grid-calendar__more { font-size: 10px; color: var(--color-text-muted); padding: 1px 5px; }
+
+/* ── View fallback ───────────────────────────────────────────────────────── */
+.grid-view-fallback { display: grid; place-items: center; min-height: 300px; color: var(--color-text-muted); font-size: 13px; padding: 32px; text-align: center; }
+.grid-alternate-view { overflow: auto; max-height: min(70vh, 700px); }
+
+/* ── Density modifiers ───────────────────────────────────────────────────── */
+.enterprise-grid--compact .enterprise-table td,
+.enterprise-grid--compact .enterprise-table th { height: 36px; }
+.enterprise-grid--comfortable .enterprise-table td,
+.enterprise-grid--comfortable .enterprise-table th { height: 56px; }
+
+/* ── Dark mode adjustments ───────────────────────────────────────────────── */
+[data-theme='dark'] .grid-kanban__card { background: var(--color-surface-raised); }
+[data-theme='dark'] .grid-form-view__edit-trigger:hover { text-decoration-color: var(--color-primary); }

@@ -50,14 +50,66 @@ export function DataGridPlayground() {
       const all = applyQuery(records as PlaygroundRecord[] & Record<string, unknown>[], query) as readonly PlaygroundRecord[];
       return { rows: all, total: all.length };
     },
+    update: async (id, patch) => {
+      const index = records.findIndex((record) => String(record.id) === id);
+      if (index >= 0) records[index] = { ...records[index], ...patch };
+      return records[index];
+    },
+    create: async (row) => {
+      const record: PlaygroundRecord = {
+        id: Math.max(...records.map((item) => item.id)) + 1,
+        name: String(row.name ?? 'Untitled opportunity'),
+        account: String(row.account ?? 'New Account'),
+        owner: String(row.owner ?? 'Unassigned'),
+        region: String(row.region ?? 'North America'),
+        stage: (row.stage as PlaygroundRecord['stage']) ?? 'New',
+        value: Number(row.value ?? 0),
+        probability: Number(row.probability ?? 0),
+        updated: new Date().toISOString().slice(0, 10),
+        active: true,
+      };
+      records.unshift(record);
+      return record;
+    },
+    delete: async (id) => {
+      const index = records.findIndex((record) => String(record.id) === id);
+      if (index >= 0) records.splice(index, 1);
+    },
+    duplicate: async (id) => {
+      const source = records.find((record) => String(record.id) === id);
+      if (!source) throw new Error('Record not found');
+      const duplicate = { ...source, id: Math.max(...records.map((item) => item.id)) + 1, name: `${source.name} copy` };
+      records.unshift(duplicate);
+      return duplicate;
+    },
+    archive: async (ids) => {
+      ids.forEach((id) => {
+        const record = records.find((item) => String(item.id) === id);
+        if (record) record.active = false;
+      });
+    },
+    restore: async (ids) => {
+      ids.forEach((id) => {
+        const record = records.find((item) => String(item.id) === id);
+        if (record) record.active = true;
+      });
+    },
   }), [records]);
 
   const columns: readonly DataGridColumn<PlaygroundRecord>[] = [
     { id: 'id', header: 'ID', accessor: 'id', type: 'number', width: 80, aggregate: 'count' },
     { id: 'name', header: 'Opportunity', accessor: 'name', type: 'text', width: 260, editable: true },
     { id: 'account', header: 'Account', accessor: 'account', type: 'text', width: 180, editable: true },
-    { id: 'owner', header: 'Owner', accessor: 'owner', type: 'text', width: 150, editable: true },
-    { id: 'region', header: 'Region', accessor: 'region', type: 'select', width: 150, editable: true },
+    { id: 'owner', header: 'Owner', accessor: 'owner', type: 'avatar', width: 150, editable: true },
+    {
+      id: 'region', header: 'Region', accessor: 'region', type: 'select', width: 150, editable: true,
+      options: [
+        { label: 'North America', value: 'North America' },
+        { label: 'EMEA', value: 'EMEA' },
+        { label: 'APAC', value: 'APAC' },
+        { label: 'Latin America', value: 'Latin America' },
+      ],
+    },
     {
       id: 'stage',
       header: 'Stage',
@@ -65,14 +117,22 @@ export function DataGridPlayground() {
       type: 'select',
       width: 130,
       editable: true,
+      options: [
+        { label: 'New', value: 'New' },
+        { label: 'Qualified', value: 'Qualified' },
+        { label: 'Proposal', value: 'Proposal' },
+        { label: 'Won', value: 'Won' },
+        { label: 'Lost', value: 'Lost' },
+      ],
       cell: (value) => {
         const tone = value === 'Won' ? 'success' : value === 'Lost' ? 'danger' : value === 'Proposal' ? 'warning' : 'primary';
         return <Badge tone={tone as 'success' | 'danger' | 'warning' | 'primary'}>{String(value)}</Badge>;
       },
     },
-    { id: 'value', header: 'Value', accessor: 'value', type: 'number', width: 150, editable: true, aggregate: 'sum', cell: (value) => `$${Number(value).toLocaleString()}` },
-    { id: 'probability', header: 'Probability', accessor: 'probability', type: 'number', width: 130, editable: true, aggregate: 'average', cell: (value) => `${value}%` },
-    { id: 'updated', header: 'Last updated', accessor: 'updated', type: 'date', width: 150, editable: true },
+    { id: 'value', header: 'Value', accessor: 'value', type: 'currency', width: 150, editable: true, aggregate: 'sum' },
+    { id: 'probability', header: 'Probability', accessor: 'probability', type: 'progress', width: 160, editable: true, aggregate: 'average' },
+    { id: 'updated', header: 'Last Updated', accessor: 'updated', type: 'date', width: 150, editable: true },
+    { id: 'active', header: 'Active', accessor: 'active', type: 'boolean', width: 90, editable: true, aggregate: 'count' },
   ];
 
   return (
@@ -81,6 +141,7 @@ export function DataGridPlayground() {
       columns={columns}
       adapter={adapter}
       viewsStorageKey="nstack-playground-opportunities-views"
+      kanbanGroupField="stage"
       predefinedFilters={[
         {
           id: 'open',
@@ -95,10 +156,29 @@ export function DataGridPlayground() {
       ]}
       rowActions={[
         { id: 'archive', label: 'Archive selected' },
+        { id: 'restore', label: 'Restore selected' },
         { id: 'export-selected', label: 'Export selected' },
+        { id: 'delete', label: 'Delete selected' },
       ]}
       onBulkAction={(action, selectedRows) => {
-        window.alert(`${action}: ${selectedRows.length} selected record(s)`);
+        const ids = selectedRows.map((row) => String(row.id));
+        if (action === 'archive') void adapter.archive?.(ids);
+        if (action === 'restore') void adapter.restore?.(ids);
+        if (action === 'delete' && window.confirm(`Delete ${ids.length} selected record(s)?`)) {
+          ids.forEach((id) => void adapter.delete?.(id));
+        }
+        if (action === 'export-selected') {
+          const csv = [
+            'id,name,account,owner,region,stage,value,probability,updated,active',
+            ...selectedRows.map((row) => [row.id, row.name, row.account, row.owner, row.region, row.stage, row.value, row.probability, row.updated, row.active].map((value) => `"${String(value).replace(/"/g, '""')}"`).join(',')),
+          ].join('\n');
+          const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'selected-opportunities.csv';
+          link.click();
+          URL.revokeObjectURL(url);
+        }
       }}
     />
   );
