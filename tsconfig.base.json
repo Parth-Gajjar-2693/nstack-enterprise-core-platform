@@ -10,11 +10,30 @@
     "importHelpers": true,
     "target": "es2015",
     "module": "esnext",
-    "lib": ["es2020", "dom"],
+    "lib": [
+      "es2020",
+      "dom"
+    ],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "strict": false,
-    "paths": {}
+    "paths": {
+      "@nstack/features": [
+        "./libs/features/src/index.ts"
+      ],
+      "@nstack/engines": [
+        "./libs/engines/src/index.ts"
+      ],
+      "@nstack/ui": [
+        "./libs/ui/src/index.ts"
+      ],
+      "@nstack/core": [
+        "./libs/core/src/index.ts"
+      ]
+    }
   },
-  "exclude": ["node_modules", "tmp"]
+  "exclude": [
+    "node_modules",
+    "tmp"
+  ]
 }
